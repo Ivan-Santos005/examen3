@@ -1,0 +1,267 @@
+
+<div class="wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🍺</div>
+      Bar API
+    </div>
+
+    <div class="sidebar-title">General</div>
+    <div class="nav-item active" onclick="show('descripcion', this)">
+      <div class="dot" style="background:#3b4fd8"></div> Descripción
+    </div>
+    <div class="nav-item" onclick="show('metodos', this)">
+      <div class="dot" style="background:#5b8de0"></div> Métodos HTTP
+    </div>
+
+    <div class="sidebar-title">Endpoints</div>
+    <div class="nav-item" onclick="show('endpoints', this)">
+      <div class="dot" style="background:#3ec87a"></div> /api/productos
+    </div>
+    <div class="nav-item" onclick="show('endpoints', this)">
+      <div class="dot" style="background:#3ec87a"></div> /api/clientes
+    </div>
+    <div class="nav-item" onclick="show('endpoints', this)">
+      <div class="dot" style="background:#3ec87a"></div> /api/ventas
+    </div>
+
+    <div class="sidebar-title">Base de Datos</div>
+    <div class="nav-item" onclick="show('database', this)">
+      <div class="dot" style="background:#d4a333"></div> Tablas
+    </div>
+    <div class="nav-item" onclick="show('errores', this)">
+      <div class="dot" style="background:#e24b4a"></div> Errores
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main">
+
+    <!-- DESCRIPCIÓN -->
+    <div id="s-descripcion" class="section visible">
+      <h2>Descripción de la API</h2>
+      <p class="subtitle">Documentación para Angel, Kevin e Ivan.</p>
+      <div class="card">
+        <p class="card-text">
+          API REST desarrollada con <strong>Node.js</strong> y <strong>Express</strong>
+          para gestionar un sistema de bar. Permite administrar productos, clientes,
+          empleados y ventas.
+        </p>
+      </div>
+      <div class="methods-grid" style="margin-top: 1.25rem;">
+        <div class="method-card"><span class="badge b-get">GET</span><span class="method-desc">Obtener información</span></div>
+        <div class="method-card"><span class="badge b-post">POST</span><span class="method-desc">Crear registros</span></div>
+        <div class="method-card"><span class="badge b-put">PUT</span><span class="method-desc">Actualizar datos</span></div>
+        <div class="method-card"><span class="badge b-del">DELETE</span><span class="method-desc">Eliminar registros</span></div>
+      </div>
+    </div>
+
+    <!-- MÉTODOS HTTP -->
+    <div id="s-metodos" class="section">
+      <h2>Métodos HTTP</h2>
+      <p class="subtitle">Verbos soportados por la API.</p>
+      <div class="methods-grid">
+        <div class="card">
+          <span class="badge b-get">GET</span>
+          <p class="method-desc mt-8">Obtener listados o un recurso específico por ID.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-post">POST</span>
+          <p class="method-desc mt-8">Crear un nuevo registro enviando un body JSON.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-put">PUT</span>
+          <p class="method-desc mt-8">Actualizar un registro existente por ID.</p>
+        </div>
+        <div class="card">
+          <span class="badge b-del">DELETE</span>
+          <p class="method-desc mt-8">Eliminar un registro por su ID.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENDPOINTS -->
+    <div id="s-endpoints" class="section">
+      <h2>Endpoints</h2>
+      <p class="subtitle">Selecciona un endpoint para ver el ejemplo.</p>
+
+      <div class="card endpoint-row">
+        <div><span class="badge b-get">GET</span><span class="endpoint-path">/api/productos</span></div>
+        <button class="btn-ex" onclick="setEx('GET_PRODUCTOS')">Ejemplo</button>
+      </div>
+      <div class="card endpoint-row">
+        <div><span class="badge b-post">POST</span><span class="endpoint-path">/api/productos</span></div>
+        <button class="btn-ex" onclick="setEx('POST_PRODUCTOS')">Ejemplo</button>
+      </div>
+      <div class="card endpoint-row">
+        <div><span class="badge b-get">GET</span><span class="endpoint-path">/api/clientes</span></div>
+        <button class="btn-ex" onclick="setEx('GET_CLIENTES')">Ejemplo</button>
+      </div>
+      <div class="card endpoint-row">
+        <div><span class="badge b-post">POST</span><span class="endpoint-path">/api/clientes</span></div>
+        <button class="btn-ex" onclick="setEx('POST_CLIENTES')">Ejemplo</button>
+      </div>
+      <div class="card endpoint-row">
+        <div><span class="badge b-get">GET</span><span class="endpoint-path">/api/ventas</span></div>
+        <button class="btn-ex" onclick="setEx('GET_VENTAS')">Ejemplo</button>
+      </div>
+      <div class="card endpoint-row">
+        <div><span class="badge b-post">POST</span><span class="endpoint-path">/api/ventas</span></div>
+        <button class="btn-ex" onclick="setEx('POST_VENTAS')">Ejemplo</button>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <p class="code-hint">Respuesta del endpoint:</p>
+        <pre class="code-box" id="exBox">Selecciona un endpoint arriba ↑</pre>
+      </div>
+    </div>
+
+    <!-- BASE DE DATOS -->
+    <div id="s-database" class="section">
+      <h2>Base de Datos</h2>
+      <p class="subtitle">Modelo relacional en MySQL.</p>
+
+      <div class="tables-list">
+        <div class="table-pill">Bebidas</div>
+        <div class="table-pill">Botanas</div>
+        <div class="table-pill">Clientes</div>
+        <div class="table-pill">Empleados</div>
+        <div class="table-pill">Productos</div>
+        <div class="table-pill">Ventas</div>
+        <div class="table-pill">Detalle_Ventas</div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <h3 class="table-heading">Tabla Productos</h3>
+      <div class="card card-table">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Campo</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>id_producto</td><td><span class="tag-int">INT</span></td><td>ID único</td></tr>
+              <tr><td>nombre_producto</td><td><span class="tag-var">VARCHAR</span></td><td>Nombre del producto</td></tr>
+              <tr><td>precio</td><td><span class="tag-dec">DECIMAL</span></td><td>Precio unitario</td></tr>
+              <tr><td>stock</td><td><span class="tag-int">INT</span></td><td>Inventario disponible</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+<!-- ERRORES -->
+<div id="s-errores" class="section">
+  <h2>Manejos de errores HTTP</h2>
+  <p class="subtitle">Códigos de respuesta HTTP manejados por la API.</p>
+
+  <div class="card card-table">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Error</th>
+            <th>Descripción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="err-200">200</span></td>
+            <td>OK</td>
+            <td>Solicitud exitosa</td>
+          </tr>
+          <tr>
+            <td><span class="err-201">201</span></td>
+            <td>Created</td>
+            <td>Recurso creado correctamente</td>
+          </tr>
+          <tr>
+            <td><span class="err-400">400</span></td>
+            <td>Bad Request</td>
+            <td>Parámetros incorrectos o faltantes</td>
+          </tr>
+          <tr>
+            <td><span class="err-401">401</span></td>
+            <td>Unauthorized</td>
+            <td>No autorizado (falta autenticación)</td>
+          </tr>
+          <tr>
+            <td><span class="err-403">403</span></td>
+            <td>Forbidden</td>
+            <td>Acceso denegado</td>
+          </tr>
+          <tr>
+            <td><span class="err-404">404</span></td>
+            <td>Not Found</td>
+            <td>Recurso no encontrado</td>
+          </tr>
+          <tr>
+            <td><span class="err-500">500</span></td>
+            <td>Internal Server Error</td>
+            <td>Error interno del servidor o base de datos</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.getElementById('s-' + id).classList.add('visible');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+const ejemplos = {
+  POST_PRODUCTOS: 'POST /api/productos\n\n{ "nombre_producto": "Cerveza" }',
+  POST_CLIENTES:  'POST /api/clientes\n\n{ "nombre": "Juan" }',
+  POST_VENTAS:    'POST /api/ventas\n\n{ "id_cliente": 1, "productos": [] }'
+};
+
+async function setEx(clave) {
+  const box = document.getElementById('exBox');
+  box.textContent = 'Cargando...';
+
+  try {
+
+    if (clave === 'GET_PRODUCTOS') {
+      const res = await fetch('/api/productos');
+      const data = await res.json();
+      box.textContent = JSON.stringify(data, null, 2);
+    }
+
+    else if (clave === 'GET_CLIENTES') {
+      const res = await fetch('/api/clientes');
+      const data = await res.json();
+      box.textContent = JSON.stringify(data, null, 2);
+    }
+
+    else if (clave === 'GET_VENTAS') {
+      const res = await fetch('/api/ventas');
+      const data = await res.json();
+      box.textContent = JSON.stringify(data, null, 2);
+    }
+
+    else {
+      box.textContent = ejemplos[clave] || 'Ejemplo no encontrado';
+    }
+
+  } catch (error) {
+    box.textContent = '❌ Error al conectar con la API';
+    console.error(error);
+  }
+}
+</script>
